@@ -1,5 +1,3 @@
--- delulouie's tree : paste this whole file into Supabase > SQL Editor > Run
--- (safe to run again on top of the old version: existing wishes are kept and become public)
 create table if not exists public.wishes (
   id         bigint generated always as identity primary key,
   name       text not null default 'Anonymous' check (char_length(name) between 1 and 30),
@@ -89,11 +87,3 @@ $$;
 grant execute on function public.list_wishes(text) to anon;
 grant execute on function public.check_passcode(text) to anon;
 grant execute on function public.add_wish(text, text, text, boolean) to anon;
-
--- ============================================================
--- XOÁ LỜI CHÚC TEST: chỉ chạy 1 LẦN rồi XOÁ đoạn này khỏi file.
--- (Nếu để lại mà chạy file này lần nữa thì sẽ xoá luôn lời chúc thật)
-delete from public.wishes;
-delete from public.wish_attempts;
-alter table public.wishes alter column id restart with 1;
--- ============================================================
