@@ -495,9 +495,17 @@
   .tree-meta{ text-align:center; font-family:'Inter',sans-serif; font-size:1.05rem; color:var(--white-60); margin:6px 0 8px; }
   .stage{ position:relative; max-width:540px; margin:0 auto; }
   .stage::before{ /* thick snow ground, fades out at the bottom */
-    content:""; position:absolute; left:50%; width:100vw; transform:translateX(-50%); top:84%; bottom:-300px;
+    content:""; position:absolute; left:50%; width:100vw; transform:translateX(-50%); top:calc(93% - 76px); bottom:-300px;
     background:
       url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 140' preserveAspectRatio='none'><path d='M0 60Q150 14 300 46T600 40T900 52T1200 60V140H0Z' fill='%23b9cde6'/><path d='M0 70Q130 28 280 58T560 50T860 64T1200 70V140H0Z' fill='%23e3edf9'/><path d='M0 84Q170 46 330 74T640 68T930 80T1200 84V140H0Z' fill='%23f8fbff'/></svg>") 0 0 / 1200px 140px repeat-x,
+      linear-gradient(#f8fbff, #e6eef9 40%, #c3d4ea 75%, #9fb6d4) 0 139px / 100% calc(100% - 139px) no-repeat;
+    -webkit-mask-image: linear-gradient(#000 0, #000 55%, transparent 100%);
+    mask-image: linear-gradient(#000 0, #000 55%, transparent 100%);
+  }
+  .stage::after{ /* front snow layer, drawn over the trunk so the tree is planted in the snow */
+    content:""; position:absolute; left:50%; width:100vw; transform:translateX(-50%); top:calc(93% - 76px); bottom:-300px; z-index:2; pointer-events:none;
+    background:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 140' preserveAspectRatio='none'><path d='M0 84Q170 46 330 74T640 68T930 80T1200 84V140H0Z' fill='%23f8fbff'/></svg>") 0 0 / 1200px 140px repeat-x,
       linear-gradient(#f8fbff, #e6eef9 40%, #c3d4ea 75%, #9fb6d4) 0 139px / 100% calc(100% - 139px) no-repeat;
     -webkit-mask-image: linear-gradient(#000 0, #000 55%, transparent 100%);
     mask-image: linear-gradient(#000 0, #000 55%, transparent 100%);
@@ -1136,7 +1144,7 @@
     var s = '<defs><linearGradient id="starg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe98a"/><stop offset="1" stop-color="#f0a936"/></linearGradient>'
       + '<radialGradient id="glow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>'
       + '<linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4b2a16"/><stop offset=".5" stop-color="#7a4a2a"/><stop offset="1" stop-color="#4b2a16"/></linearGradient></defs>';
-    s += '<rect x="184" y="440" width="32" height="54" fill="url(#trunk)"/>';
+    s += '<rect x="184" y="440" width="32" height="64" fill="url(#trunk)"/>';
     s += firTree();
     // star with a face
     s += '<circle class="star-glow" cx="200" cy="58" r="52" fill="url(#glow)"/>';
