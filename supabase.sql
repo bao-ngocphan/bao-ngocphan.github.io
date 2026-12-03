@@ -43,7 +43,7 @@ $$;
 revoke all on function public.verify_passcode(text) from public, anon, authenticated;
 
 -- Public wishes stay hidden ON THE SERVER until 00:00, 25 Dec 2026 (Vietnam time).
--- Private wishes are NEVER sent unless the correct passcode is given.
+-- Private wishes are NEVER sent unless the correct passcode is given, and also only from that same moment.
 create or replace function public.list_wishes(p_passcode text default null)
 returns table (id bigint, name text, ornament text, message text, is_public boolean, created_at timestamptz)
 language plpgsql security definer set search_path = public as $$
@@ -54,7 +54,7 @@ begin
   select w.id, w.name, w.ornament,
          case
            when w.is_public and now() >= timestamptz '2026-12-25 00:00:00+07' then w.message
-           when not w.is_public and is_owner then w.message
+           when not w.is_public and is_owner and now() >= timestamptz '2026-12-25 00:00:00+07' then w.message
          end,
          w.is_public, w.created_at
   from public.wishes w
