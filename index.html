@@ -494,11 +494,13 @@
 
   .tree-meta{ text-align:center; font-family:'Inter',sans-serif; font-size:1.05rem; color:var(--white-60); margin:6px 0 8px; }
   .stage{ position:relative; max-width:540px; margin:0 auto; }
-  .stage::before{ /* snow ground, full width of the screen */
-    content:""; position:absolute; left:50%; width:100vw; transform:translateX(-50%); top:87.5%; bottom:-150px;
+  .stage::before{ /* thick snow ground, fades out at the bottom */
+    content:""; position:absolute; left:50%; width:100vw; transform:translateX(-50%); top:84%; bottom:-300px;
     background:
-      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 80' preserveAspectRatio='none'><path d='M0 42Q90 6 200 34T400 28T600 38T800 42V80H0Z' fill='%23c9d8ec'/><path d='M0 50Q100 14 210 42T420 36T620 46T800 50V80H0Z' fill='%23f7faff'/></svg>") 0 0 / 800px 80px repeat-x,
-      linear-gradient(#f7faff, #e3ecf8 45%, #c9d8ec) 0 79px / 100% calc(100% - 79px) no-repeat;
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 140' preserveAspectRatio='none'><path d='M0 60Q150 14 300 46T600 40T900 52T1200 60V140H0Z' fill='%23b9cde6'/><path d='M0 70Q130 28 280 58T560 50T860 64T1200 70V140H0Z' fill='%23e3edf9'/><path d='M0 84Q170 46 330 74T640 68T930 80T1200 84V140H0Z' fill='%23f8fbff'/></svg>") 0 0 / 1200px 140px repeat-x,
+      linear-gradient(#f8fbff, #e6eef9 40%, #c3d4ea 75%, #9fb6d4) 0 139px / 100% calc(100% - 139px) no-repeat;
+    -webkit-mask-image: linear-gradient(#000 0, #000 55%, transparent 100%);
+    mask-image: linear-gradient(#000 0, #000 55%, transparent 100%);
   }
   .stage > svg{ display:block; width:100%; height:auto; position:relative; z-index:1; }
   .stage-arrow{ position:absolute; top:46%; z-index:2; width:46px; height:46px; border-radius:50%; border:1px solid rgba(255,255,255,.18);
@@ -566,6 +568,15 @@
     .pills{ gap: 10px; }
     .pill{ padding: 10px 20px; font-size: .88rem; }
   }
+  /* music button (tree page only) */
+  .music-btn{ position:fixed; left:18px; top:18px; z-index:6; display:none; align-items:center; gap:8px; font-family:'Itim',cursive; font-size:1.05rem;
+    padding:10px 18px; border-radius:999px; border:1.5px solid rgba(255,255,255,.55); background:rgba(40,12,18,.72); color:#fff; cursor:pointer; backdrop-filter:blur(4px); }
+  body.tree-mode .music-btn.ready{ display:flex; }
+  .music-btn:hover{ background:rgba(90,25,35,.85); }
+  .music-btn .note{ display:inline-block; }
+  .music-btn.playing .note{ animation: bob 1s ease-in-out infinite; }
+  @keyframes bob{ 50%{ transform: translateY(-3px) rotate(-8deg); } }
+  #yt-holder{ position:fixed; right:0; bottom:0; width:200px; height:200px; opacity:0; pointer-events:none; z-index:-1; }
 </style>
 </head>
 <body>
@@ -1125,7 +1136,6 @@
     var s = '<defs><linearGradient id="starg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe98a"/><stop offset="1" stop-color="#f0a936"/></linearGradient>'
       + '<radialGradient id="glow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>'
       + '<linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4b2a16"/><stop offset=".5" stop-color="#7a4a2a"/><stop offset="1" stop-color="#4b2a16"/></linearGradient></defs>';
-    s += '<ellipse cx="200" cy="494" rx="165" ry="11" fill="#6f86ad" opacity=".45"/>';
     s += '<rect x="184" y="440" width="32" height="54" fill="url(#trunk)"/>';
     s += firTree();
     // star with a face
@@ -1134,9 +1144,6 @@
     s += '<circle cx="192" cy="57" r="2.3" fill="#5a3a10"/><circle cx="208" cy="57" r="2.3" fill="#5a3a10"/>'
        + '<path d="M194 64q6 5 12 0" fill="none" stroke="#5a3a10" stroke-width="2" stroke-linecap="round"/>'
        + '<circle cx="187" cy="63" r="3.2" fill="#ff8f9a" opacity=".7"/><circle cx="213" cy="63" r="3.2" fill="#ff8f9a" opacity=".7"/>';
-    // gift at the foot
-    s += '<g stroke="#5a1a1a" stroke-width="1.2" stroke-linejoin="round"><rect x="181" y="474" width="38" height="32" rx="3" fill="#d63a3a"/><rect x="196" y="474" width="8" height="32" fill="#f2c14e"/>'
-       + '<path d="M200 474c-16-16-26 2 0 0c16-16 26 2 0 0z" fill="#f2c14e"/><circle cx="200" cy="474" r="3.5" fill="#e0a92e"/></g>';
     return s;
   }
 
@@ -1290,6 +1297,50 @@
   load();
   // refresh when someone comes back to the tab
   document.addEventListener('visibilitychange', function(){ if(!document.hidden && loaded) load(); });
+})();
+</script>
+<button type="button" class="music-btn" id="music-btn" aria-pressed="false"><span class="note">♪</span><span id="music-label">Play music</span></button>
+<div id="yt-holder"><div id="yt-player"></div></div>
+<script>
+(function(){
+  /* ====== Your favourite Christmas song: paste a YouTube link OR a path to an mp3 (e.g. '/song.mp3') ====== */
+  var MUSIC = 'https://www.youtube.com/watch?v=QJ5DOWPGxwg';
+  /* ========================================================================================================= */
+  var btn = document.getElementById('music-btn'), label = document.getElementById('music-label');
+  if(!MUSIC) return;
+  btn.classList.add('ready');
+  var yt = MUSIC.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/), playing = false, player = null, audio = null, ytReady = false, wantPlay = false;
+
+  function ui(){ btn.classList.toggle('playing', playing); btn.setAttribute('aria-pressed', playing); label.textContent = playing ? 'Pause music' : 'Play music'; }
+  function play(){ playing = true; ui(); if(yt){ if(ytReady) player.playVideo(); else wantPlay = true; } else audio.play().catch(function(){ playing = false; ui(); }); }
+  function pause(){ playing = false; wantPlay = false; ui(); if(yt){ if(ytReady) player.pauseVideo(); } else audio.pause(); }
+
+  if(yt){
+    window.onYouTubeIframeAPIReady = function(){
+      player = new YT.Player('yt-player', { width:200, height:200, videoId: yt[1],
+        playerVars: { playsinline:1, loop:1, playlist: yt[1] },
+        events: { onReady: function(){ ytReady = true; if(wantPlay) player.playVideo(); } } });
+    };
+    var tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
+  } else {
+    audio = new Audio(MUSIC); audio.loop = true; audio.preload = 'none';
+  }
+  var userPaused = false, armed = false;
+  btn.addEventListener('click', function(){ if(playing){ userPaused = true; pause(); } else { userPaused = false; play(); } });
+  function inTree(){ return document.body.classList.contains('tree-mode'); }
+  // autoplay when the tree page opens; leaving the page stops it
+  function sync(){
+    if(inTree()){
+      if(!playing && !userPaused) play();
+      // opened the URL directly: browsers need one tap/click first, so start on the first interaction
+      if(!armed){ armed = true;
+        var go = function(){ document.removeEventListener('pointerdown', go); document.removeEventListener('keydown', go); armed = false; if(inTree() && !playing && !userPaused) play(); };
+        document.addEventListener('pointerdown', go); document.addEventListener('keydown', go);
+      }
+    } else { userPaused = false; if(playing) pause(); }
+  }
+  new MutationObserver(sync).observe(document.body, { attributes:true, attributeFilter:['class'] });
+  sync();
 })();
 </script>
 </body>
