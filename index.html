@@ -465,6 +465,64 @@
   .sub-heading:first-child{ margin-top: 0; }
   .sub-heading.hide{ display:none; }
 
+
+  /* delulouie's tree */
+  .tree-head{ text-align:center; margin-bottom: 22px; }
+  .tree-head h2.section-title{ text-transform:none; font-family:'Itim',cursive; font-weight:400; font-size: clamp(2.4rem,7vw,4.4rem); color: var(--cream); }
+  .tree-head p{ font-family:'Itim',cursive; font-size:1.1rem; margin: 8px 0 0; line-height:1.5; }
+  .countdown{ display:flex; justify-content:center; gap:10px; margin-top:18px; font-family:'Itim',cursive; }
+  .countdown div{ min-width:66px; padding:8px 6px; border-radius:12px; background: var(--card-soft); border:1px solid var(--line); }
+  .countdown b{ display:block; font-size:1.6rem; font-weight:400; color:var(--cream); font-variant-numeric: tabular-nums; }
+  .countdown span{ font-size:.8rem; color:var(--white-60); }
+  .countdown[hidden]{ display:none; }
+
+  .scene{ position:relative; max-width:600px; margin:0 auto; border-radius:28px; overflow:hidden;
+    background: radial-gradient(circle at 50% 38%, #8a3a4a 0%, #4a1724 55%, #2a0c15 100%);
+    border:1px solid rgba(237,228,194,.25); box-shadow:0 24px 60px rgba(0,0,0,.35); }
+  .scene > svg{ display:block; width:100%; height:auto; position:relative; }
+  .flake{ position:absolute; top:-12px; border-radius:50%; background:#fff; pointer-events:none; animation: snow linear infinite; }
+  @keyframes snow{ to{ transform: translate(24px, 900px); } }
+  .light{ animation: twinkle 2.4s ease-in-out infinite; }
+  @keyframes twinkle{ 50%{ opacity:.35; } }
+  .hung{ cursor:pointer; outline:none; }
+  .hung .swing{ transform-box: fill-box; transform-origin: 50% 0; animation: swing 4s ease-in-out infinite; }
+  .hung:hover .swing, .hung:focus-visible .swing{ animation-duration: 1s; filter: drop-shadow(0 0 6px #fff3c4); }
+  .hung:focus-visible rect{ stroke: var(--cream); stroke-width:2; }
+  @keyframes swing{ 0%,100%{ transform: rotate(-4deg); } 50%{ transform: rotate(4deg); } }
+  @media (prefers-reduced-motion: reduce){ .flake{ display:none; } .light, .hung .swing{ animation:none; } }
+
+  .pager{ display:flex; justify-content:center; align-items:center; gap:16px; margin:16px 0 0; font-family:'Itim',cursive; }
+  .pager button{ width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card-soft); color:var(--cream); font-size:1.2rem; cursor:pointer; }
+  .pager button:disabled{ opacity:.3; cursor:default; }
+  .tree-actions{ display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-top:18px; }
+  .btn{ font-family:'Itim',cursive; font-size:1.15rem; padding:13px 30px; border-radius:999px; cursor:pointer; border:1.5px solid var(--cream); background:transparent; color:var(--cream); }
+  .btn.primary{ background:var(--cream); color:var(--bg); }
+  .btn:hover{ transform: translateY(-2px); }
+  .btn:disabled{ opacity:.5; cursor:wait; }
+  .tree-status{ text-align:center; font-family:'Itim',cursive; min-height:1.4em; margin:14px 0 0; color:var(--cream); }
+
+  dialog.paper{ width:min(480px, calc(100vw - 28px)); max-height: calc(100vh - 28px); overflow:auto; border:none; border-radius:20px; padding:26px 22px 22px;
+    background:#f7f0d8; color:#4a1724; font-family:'Itim',cursive; box-shadow:0 30px 80px rgba(0,0,0,.5); }
+  dialog.paper::backdrop{ background: rgba(25,5,11,.7); backdrop-filter: blur(3px); }
+  dialog.paper h3{ margin:0 0 14px; font-weight:400; font-size:1.6rem; text-align:center; }
+  dialog.paper .close{ position:absolute; top:10px; right:14px; border:none; background:none; font-size:1.6rem; color:#4a1724; cursor:pointer; }
+  .orn-grid{ display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin-bottom:14px; }
+  .orn-grid label{ cursor:pointer; position:relative; }
+  .orn-grid input{ position:absolute; opacity:0; }
+  .orn-grid svg{ display:block; width:100%; height:auto; padding:3px; border-radius:12px; border:2px solid transparent; background:#6b2636; }
+  .orn-grid input:checked + svg{ border-color:#c8912e; background:#8a3a4a; }
+  .orn-grid input:focus-visible + svg{ outline:2px solid #4a1724; }
+  .field{ width:100%; font:inherit; font-size:1.05rem; color:#4a1724; background:#fffaf0; border:1.5px solid #d8c9a0; border-radius:12px; padding:11px 13px; margin-bottom:10px; }
+  textarea.field{ min-height:120px; resize:vertical; }
+  .hint{ display:flex; justify-content:space-between; gap:12px; font-size:.9rem; opacity:.75; margin-bottom:14px; }
+  dialog.paper .btn{ width:100%; background:#5b1e2b; border-color:#5b1e2b; color:#f7f0d8; }
+  .form-error{ color:#a3182c; margin:0 0 10px; min-height:1.2em; }
+  .read-art{ display:block; width:110px; margin:0 auto 8px; }
+  .read-msg{ white-space:pre-wrap; overflow-wrap:anywhere; font-size:1.15rem; line-height:1.6; margin:0 0 14px; }
+  .read-msg.sealed{ text-align:center; opacity:.8; }
+  .read-from{ text-align:right; margin:0; }
+  @media (max-width:420px){ .orn-grid{ grid-template-columns:repeat(4,1fr); } }
+
   /* k biet dat ten j */
   @media (max-width: 980px){
     .wrap{ padding: 0 36px; }
@@ -490,6 +548,7 @@
     <nav aria-label="Primary">
       <button data-target="home" aria-current="page">Home</button>
       <button data-target="projects">Projects</button>
+      <button data-target="tree">My Tree</button>
       <a href="/MyCV.pdf" target="_blank" rel="noopener">CV</a>
     </nav>
   </header>
@@ -557,6 +616,46 @@
         <button type="button" class="project-card hide" data-category="photos" data-title="Vietnam Symposium on Rechargeable Batteries @ VinUniversity" data-slug="vinuni-battery-symposium"><span class="tag">Photos</span><p>Snapshots and stories from my first scientific conference.</p></button>
         <button type="button" class="project-card hide" data-category="photos" data-title="Photos"><span class="tag">Photos</span><p>Coming soon.</p></button>
       </div>
+    </section>
+
+
+    <!-- delulouie's tree -->
+    <section class="page" id="page-tree" aria-labelledby="tree-heading">
+      <div class="tree-head">
+        <h2 class="section-title" id="tree-heading">delulouie's tree</h2>
+        <p id="tree-sub">Hang an ornament and leave me a wish.<br>Every wish stays sealed until after Dec 24, then everyone can read them.</p>
+        <div class="countdown" id="countdown">
+          <div><b id="cd-d">0</b><span>days</span></div><div><b id="cd-h">0</b><span>hours</span></div>
+          <div><b id="cd-m">0</b><span>mins</span></div><div><b id="cd-s">0</b><span>secs</span></div>
+        </div>
+      </div>
+      <div class="scene" id="scene"><svg id="tree-svg" viewBox="0 0 400 520" role="group" aria-label="Christmas tree with wishes"></svg></div>
+      <div class="pager"><button type="button" id="pg-prev" aria-label="Previous page">&#8249;</button><span id="pg-label"></span><button type="button" id="pg-next" aria-label="Next page">&#8250;</button></div>
+      <div class="tree-actions">
+        <button type="button" class="btn primary" id="wish-open">🎄 Hang a wish</button>
+        <button type="button" class="btn" id="tree-share">Copy tree link</button>
+      </div>
+      <p class="tree-status" id="tree-status" role="status"></p>
+
+      <dialog class="paper" id="dlg-write" aria-labelledby="write-title">
+        <button type="button" class="close" data-close aria-label="Close">&times;</button>
+        <h3 id="write-title">Pick an ornament</h3>
+        <form id="wish-form">
+          <div class="orn-grid" id="orn-grid"></div>
+          <input class="field" name="from" maxlength="30" placeholder="Your name (leave empty to stay anonymous)" aria-label="Your name">
+          <textarea class="field" name="msg" maxlength="500" required placeholder="Write your wish..." aria-label="Your wish"></textarea>
+          <div class="hint"><span>Wishes are public once opened.</span><span id="count">0/500</span></div>
+          <p class="form-error" id="form-error" role="alert"></p>
+          <button class="btn" type="submit" id="wish-send">Hang it on the tree</button>
+        </form>
+      </dialog>
+      <dialog class="paper" id="dlg-read" aria-labelledby="read-title">
+        <button type="button" class="close" data-close aria-label="Close">&times;</button>
+        <svg class="read-art" id="read-art" viewBox="0 0 64 64" aria-hidden="true"></svg>
+        <h3 id="read-title"></h3>
+        <p class="read-msg" id="read-msg"></p>
+        <p class="read-from" id="read-from"></p>
+      </dialog>
     </section>
 
     <!-- project đì têu -->
@@ -831,9 +930,10 @@
       }
     }
 
-    if(page !== 'projects') page = 'home';
+    if(page !== 'projects' && page !== 'tree') page = 'home';
     showPage(page);
-    document.title = (page === 'projects' ? 'Projects' : SITE_TITLE) + (page === 'projects' ? ' | ' + SITE_TITLE : '');
+    var names = { projects: 'Projects', tree: "delulouie's tree" };
+    document.title = names[page] ? names[page] + ' | ' + SITE_TITLE : SITE_TITLE;
   }
 
   function go(path){
@@ -885,6 +985,202 @@
   // Initial render from the current URL (so reload stays on the same page)
   setFilter('research');
   render(location.pathname);
+})();
+</script>
+<script>
+(function(){
+  /* ====== SETUP: paste your two Supabase values here ====== */
+  var SUPABASE_URL = '';   // e.g. https://abcdxyz.supabase.co
+  var SUPABASE_KEY = '';   // "anon" / "publishable" key (NEVER the secret / service_role key)
+  /* ======================================================== */
+  var OPEN_AT  = new Date('2026-12-25T00:00:00+07:00').getTime();
+  var CLOSE_AT = new Date('2027-01-02T00:00:00+07:00').getTime();
+  var LIVE = !!(SUPABASE_URL && SUPABASE_KEY);
+  var PER_PAGE = 12;
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- hand-drawn ornaments (64 x 64) ---------- */
+  var O = 'stroke="#3a0f19" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"';
+  function p(d, fill){ return '<path d="'+d+'" fill="'+fill+'" '+O+'/>'; }
+  function c(x,y,r,fill){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" '+O+'/>'; }
+  function dot(x,y,r,fill){ return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||1.8)+'" fill="'+(fill||'#3a0f19')+'"/>'; }
+  function line(d,col,w){ return '<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+(w||2.5)+'" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  function rect(x,y,w,h,fill,r){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(r||3)+'" fill="'+fill+'" '+O+'/>'; }
+  function bauble(a,b){ return rect(26,8,12,9,'#e8b94a') + c(32,37,21,a) + line('M12 36q10 8 20 0t20 0',b,4) + line('M20 27q3-6 9-8','#fff',3) + dot(32,49,2.5,b) + dot(21,46,2,b) + dot(43,46,2,b); }
+  var ORN = {
+    ruby: ['Red bauble', bauble('#d9374a','#ffe3a3')],
+    sky: ['Blue bauble', bauble('#4f93c9','#eaf6ff')],
+    bell: ['Bell', p('M32 10c-12 0-15 10-15 21 0 9-4 12-7 15h44c-3-3-7-6-7-15 0-11-3-21-15-21z','#f2c14e') + c(32,51,5,'#c8912e') + p('M32 14l-12-6v12zM32 14l12-6v12z','#d9374a') + c(32,14,3.5,'#d9374a') + line('M23 33q0-12 6-16','#fff6d5',3)],
+    cane: ['Candy cane', line('M26 56V22a11 11 0 0 1 22 0v6','#3a0f19',13) + line('M26 56V22a11 11 0 0 1 22 0v6','#fff8ee',10) + '<path d="M26 56V22a11 11 0 0 1 22 0v6" fill="none" stroke="#d9374a" stroke-width="10" stroke-dasharray="6 7"/>'],
+    snowflake: ['Snowflake', c(32,32,25,'#5d8fb8') + line('M32 13v38M16 22l32 20M16 42l32-20M26 16l6 6 6-6M26 48l6-6 6 6M15 31l8-2-2-8M49 33l-8 2 2 8M21 43l2-8-8-2M43 21l-2 8 8 2','#fff',2.6)],
+    ginger: ['Gingerbread', p('M32 6a12 12 0 0 1 8 21l16 3c6 2 4 11-2 10l-11-2 8 15c2 7-8 10-11 5l-8-12-8 12c-3 5-13 2-11-5l8-15-11 2c-6 1-8-8-2-10l16-3A12 12 0 0 1 32 6z','#c47a3d') + dot(27,16) + dot(37,16) + line('M27 22q5 4 10 0','#fff',2) + dot(32,34,2.5,'#d9374a') + dot(32,42,2.5,'#7fb069')],
+    snowman: ['Snowman', c(32,44,16,'#fdfbf5') + c(32,23,12,'#fdfbf5') + rect(23,4,18,11,'#2f2a3a') + rect(18,13,28,4,'#2f2a3a',2) + dot(27,21) + dot(37,21) + p('M32 24l12 3-12 3z','#f28c28') + p('M21 31q11 6 22 0v6q-11 6-22 0zM38 36l7 13-7 2-4-13z','#d9374a') + dot(32,45) + dot(32,52)],
+    santa: ['Santa', c(32,34,19,'#f6c9a8') + p('M13 37q3 24 19 24t19-24q-9 8-19 4-10 4-19-4z','#fdfbf5') + p('M13 25C16 8 36 2 50 14l7 13-12-4z','#d9374a') + rect(11,22,40,8,'#fdfbf5',4) + c(56,29,5,'#fdfbf5') + dot(25,35) + dot(39,35) + c(32,41,4,'#e98a82') + line('M27 49q5 4 10 0','#3a0f19',2)],
+    reindeer: ['Reindeer', line('M23 22L15 6M18 12l-9 0M41 22l8-16M46 12l9 0','#8a5a2b',4) + p('M18 28L5 24q2 12 15 12zM46 28l13-4q-2 12-15 12z','#a86b34') + p('M32 17c14 0 18 12 14 24-3 11-7 19-14 19s-11-8-14-19c-4-12 0-24 14-24z','#b9773c') + p('M22 46q10-8 20 0-3 14-10 14t-10-14z','#f0d3ad') + dot(25,33,2.4) + dot(39,33,2.4) + c(32,47,6,'#e0304a')],
+    penguin: ['Penguin', p('M32 8c15 0 19 18 19 32 0 13-8 18-19 18s-19-5-19-18C13 26 17 8 32 8z','#33405c') + p('M32 20c4-5 13-3 12 7 4 14 1 27-12 27S16 41 20 27c-1-10 8-12 12-7z','#fdfbf5') + dot(26,28) + dot(38,28) + p('M27 33h10l-5 7z','#f2a03d') + p('M18 42q14 8 28 0v6q-14 8-28 0z','#d9374a') + p('M20 56h10v5H18zM34 56h10l2 5H34z','#f2a03d')],
+    stocking: ['Stocking', p('M20 16h22v24c0 4 2 6 6 8 10 6 4 15-7 12L24 52c-4-2-4-5-4-10z','#d9374a') + rect(16,7,30,12,'#fdfbf5',5) + p('M24 52c6-2 9-8 7-15l-11 3c0 6 0 10 4 12z','#7fb069') + dot(32,28,3,'#ffe3a3') + dot(37,39,2,'#ffe3a3')],
+    gift: ['Gift', rect(11,27,42,32,'#7fb069') + rect(8,19,48,11,'#94c47c') + rect(28,19,8,40,'#f2c14e',1) + p('M32 19C20 2 8 14 21 19zM32 19C44 2 56 14 43 19z','#f2c14e')],
+    envelope: ['Letter', rect(7,17,50,36,'#fdf3d8',4) + line('M9 20l23 20 23-20M9 51l17-17M55 51L38 34','#b99a63',2) + c(32,40,8,'#d9374a') + line('M28 40h8M32 36v8','#ffe3a3',2)],
+    mitten: ['Mitten', p('M19 48V27C19 4 49 5 49 29l-1 19zM20 36C4 25 4 44 20 47z','#4f93c9') + rect(16,46,36,13,'#fdfbf5',5) + line('M34 20v16M26 28h16M28 22l12 12M40 22L28 34','#fff',2)],
+    bow: ['Bow', p('M29 32L20 59l9-5 5 7 3-29zM35 32l11 26-9-4-5 7z','#b8263c') + p('M32 29C18 6 2 14 7 29s17 9 25 0zM32 29C46 6 62 14 57 29s-17 9-25 0z','#e0475a') + c(32,29,7,'#b8263c')],
+    camera: ['Camera', rect(19,12,20,12,'#8c7b75') + rect(7,20,50,35,'#5b4a52',7) + rect(7,28,50,8,'#ede4c2',1) + c(32,39,13,'#fdf3d8') + c(32,39,8,'#4f93c9') + dot(29,36,2.5,'#fff') + dot(50,25,2.5,'#d9374a')],
+    flask: ['Flask', p('M25 8h14v16l15 26c3 6-1 10-6 10H16c-5 0-9-4-6-10l15-26z','#e8f4f7') + p('M17 40h30l6 11c2 4-1 7-5 7H16c-4 0-7-3-5-7z','#e58fb0') + rect(21,6,22,6,'#ede4c2') + dot(27,49,3,'#fff') + dot(38,45,2,'#fff') + dot(34,33,2,'#e58fb0')],
+    book: ['Book', rect(13,8,40,48,'#7a5aa6',5) + rect(18,48,35,9,'#fdf3d8',2) + rect(13,8,9,48,'#5e4287') + p('M37 18l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z','#f2c14e')]
+  };
+
+  /* ---------- the tree ---------- */
+  var SLOTS = [[200,138],[171,196],[231,192],[140,262],[202,252],[263,265],[162,325],[243,328],[100,394],[168,386],[236,398],[303,390]];
+  function tier(top, bottom, half){
+    var n = 6, l = 200-half, step = half*2/n;
+    var d = 'M200 '+top+'C'+(200+half*.25)+' '+(top+(bottom-top)*.45)+' '+(200+half*.65)+' '+(bottom-22)+' '+(200+half)+' '+bottom;
+    for(var i=1;i<=n;i++){ var x = 200+half-step*i; d += 'Q'+(x+step/2)+' '+(bottom+22)+' '+x+' '+bottom; }
+    d += 'C'+(200-half*.65)+' '+(bottom-22)+' '+(200-half*.25)+' '+(top+(bottom-top)*.45)+' 200 '+top+'Z';
+    return '<path d="'+d+'" fill="url(#leaf)" stroke="#123a2b" stroke-width="2"/>';
+  }
+  function box(x,y,w,h,a,b){
+    return rect(x,y,w,h,a,4) + rect(x+w/2-4,y,8,h,b,1) + p('M'+(x+w/2)+' '+y+'c-18-20-28 2 0 0c18-20 28 2 0 0z', b);
+  }
+  function scenery(){
+    var s = '<defs><linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8a62"/><stop offset="1" stop-color="#1d523c"/></linearGradient>'
+      + '<radialGradient id="glow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs>';
+    s += '<path d="M0 462Q100 432 200 456T400 450V520H0Z" fill="#e9e4ee"/><path d="M0 490Q120 466 240 488T400 482V520H0Z" fill="#fbf8f3"/>';
+    s += '<ellipse cx="200" cy="470" rx="130" ry="13" fill="#3a0f19" opacity=".18"/>';
+    s += rect(180,425,40,45,'#7a4a2b');
+    s += tier(235,432,160) + tier(160,355,128) + tier(100,282,98) + tier(55,205,68);
+    [['M143 188Q200 220 262 183','#ede4c2'],['M115 262Q205 312 290 258','#ede4c2'],['M84 338Q200 400 322 332','#ede4c2']].forEach(function(g){ s += line(g[0],g[1],1.5).replace('/>',' opacity=".55"/>'); });
+    var cols = ['#ffe27a','#ff8f8f','#9fd8ff','#fff'];
+    [[150,193],[180,203],[215,203],[248,192],[125,269],[155,281],[188,287],[222,286],[252,277],[280,265],[95,345],[128,361],[163,368],[200,369],[238,365],[274,355],[308,340],[190,100],[215,160],[120,415],[205,425],[280,418]].forEach(function(q,i){
+      s += '<g class="light" style="animation-delay:-'+(i%7)*.35+'s"><circle cx="'+q[0]+'" cy="'+q[1]+'" r="9" fill="url(#glow)"/><circle cx="'+q[0]+'" cy="'+q[1]+'" r="3" fill="'+cols[i%4]+'"/></g>';
+    });
+    s += '<circle cx="200" cy="55" r="46" fill="url(#glow)" class="light"/>';
+    s += p('M200 26l9 19 21 3-15 15 4 21-19-10-19 10 4-21-15-15 21-3z','#f7d160');
+    s += box(48,440,58,44,'#d9374a','#ffe3a3') + box(98,462,40,30,'#4f93c9','#fdfbf5') + box(284,446,62,42,'#ede4c2','#b8263c') + box(262,468,36,27,'#e58fb0','#fdfbf5');
+    return s;
+  }
+
+  /* ---------- data ---------- */
+  var wishes = [], page = 0, loaded = false;
+  function rpc(fn, body){
+    var h = { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' };
+    if(SUPABASE_KEY.indexOf('eyJ') === 0) h.Authorization = 'Bearer ' + SUPABASE_KEY;
+    return fetch(SUPABASE_URL.replace(/\/+$/,'') + '/rest/v1/rpc/' + fn, { method:'POST', headers:h, body: JSON.stringify(body || {}) })
+      .then(function(r){ return r.text().then(function(t){
+        var d = t ? JSON.parse(t) : null;
+        if(!r.ok) throw new Error((d && d.message) || 'Request failed');
+        return d;
+      }); });
+  }
+  function localRead(){ try{ return JSON.parse(localStorage.getItem('tree-preview') || '[]'); }catch(e){ return []; } }
+  var memory = localRead();
+  var api = LIVE ? {
+    list: function(){ return rpc('list_wishes'); },
+    add: function(w){ return rpc('add_wish', { p_name:w.name, p_message:w.message, p_ornament:w.ornament }); }
+  } : {
+    list: function(){ return Promise.resolve(memory.map(function(w){ return { name:w.name, ornament:w.ornament, message: Date.now() >= OPEN_AT ? w.message : null }; })); },
+    add: function(w){ memory.push(w); try{ localStorage.setItem('tree-preview', JSON.stringify(memory)); }catch(e){} return Promise.resolve(); }
+  };
+
+  /* ---------- rendering ---------- */
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = $('tree-svg');
+  svg.innerHTML = scenery() + '<g id="hung-layer"></g>';
+  function el(tag, attrs, parent){ var e = document.createElementNS(NS, tag); for(var k in attrs) e.setAttribute(k, attrs[k]); if(parent) parent.appendChild(e); return e; }
+  function art(key){ return (ORN[key] || ORN.ruby)[1]; }
+  function draw(){
+    var pages = Math.max(1, Math.ceil(wishes.length / PER_PAGE));
+    page = Math.min(Math.max(page,0), pages-1);
+    var layer = $('hung-layer'); layer.textContent = '';
+    wishes.slice(page*PER_PAGE, (page+1)*PER_PAGE).forEach(function(w, i){
+      var x = SLOTS[i][0], y = SLOTS[i][1];
+      var g = el('g', { 'class':'hung', tabindex:'0', role:'button', 'aria-label':'Wish from ' + w.name, transform:'translate('+(x-24)+' '+(y-26)+')' }, layer);
+      var sw = el('g', { 'class':'swing' }, g); sw.style.animationDelay = '-' + (i%5)*.7 + 's';
+      var o = el('g', { transform:'scale(.75)' }, sw); o.innerHTML = '<path d="M32 10V1" stroke="#ede4c2" stroke-width="1.5"/>' + art(w.ornament);
+      var chars = Array.from(w.name), label = chars.length > 9 ? chars.slice(0,8).join('') + '…' : w.name;
+      var tag = el('rect', { y:47, height:14, rx:7, fill:'#f7f0d8' }, g);
+      var t = el('text', { x:24, y:57.5, 'text-anchor':'middle', 'font-size':10, 'font-family':'Itim, cursive', fill:'#4a1724' }, g); t.textContent = label;
+      var width = Math.min(62, Math.max(26, label.length*5.4 + 10)); tag.setAttribute('x', 24-width/2); tag.setAttribute('width', width);
+      g.addEventListener('click', function(){ read(w); });
+      g.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); read(w); } });
+    });
+    $('pg-label').textContent = wishes.length + (wishes.length === 1 ? ' wish' : ' wishes') + ' · tree ' + (page+1) + '/' + pages;
+    $('pg-prev').disabled = page === 0;
+    $('pg-next').disabled = page >= pages-1;
+  }
+  function read(w){
+    var open = Date.now() >= OPEN_AT && w.message;
+    $('read-art').innerHTML = art(w.ornament);
+    $('read-title').textContent = open ? 'A wish for Louie' : 'Shhh... still sealed 🔒';
+    $('read-msg').textContent = open ? w.message : 'This wish can be opened after Dec 24.';
+    $('read-msg').classList.toggle('sealed', !open);
+    $('read-from').textContent = 'From ' + w.name;
+    $('dlg-read').showModal();
+  }
+  function load(jumpToLast){
+    return api.list().then(function(list){
+      wishes = list || []; loaded = true;
+      if(jumpToLast) page = Math.floor((wishes.length-1) / PER_PAGE);
+      draw();
+      if(!LIVE) $('tree-status').textContent = 'Preview mode: wishes are only saved on this device.';
+    }).catch(function(){ $('tree-status').textContent = "Couldn't load the wishes. Please refresh the page."; });
+  }
+
+  /* ---------- countdown ---------- */
+  var wasOpen = Date.now() >= OPEN_AT;
+  function tick(){
+    var now = Date.now(), left = Math.max(0, OPEN_AT - now), s = Math.floor(left/1000);
+    $('cd-d').textContent = Math.floor(s/86400); $('cd-h').textContent = Math.floor(s/3600)%24;
+    $('cd-m').textContent = Math.floor(s/60)%60; $('cd-s').textContent = s%60;
+    if(!left){
+      $('countdown').hidden = true;
+      $('tree-sub').textContent = 'The wishes are open! Tap an ornament to read it.';
+      if(!wasOpen){ wasOpen = true; load(); }
+    }
+    if(now >= CLOSE_AT) $('wish-open').hidden = true;
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---------- form ---------- */
+  var form = $('wish-form');
+  $('orn-grid').innerHTML = Object.keys(ORN).map(function(k,i){
+    return '<label title="'+ORN[k][0]+'"><input type="radio" name="orn" value="'+k+'" aria-label="'+ORN[k][0]+'"'+(i?'':' checked')+'><svg viewBox="0 0 64 64">'+ORN[k][1]+'</svg></label>';
+  }).join('');
+  form.msg.addEventListener('input', function(){ $('count').textContent = form.msg.value.length + '/500'; });
+  $('wish-open').addEventListener('click', function(){ $('form-error').textContent = ''; $('dlg-write').showModal(); });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var w = { name: form.elements.from.value.trim() || 'Anonymous', message: form.msg.value.trim(), ornament: form.elements.orn.value };
+    if(!w.message){ $('form-error').textContent = 'Please write a wish first.'; return; }
+    $('wish-send').disabled = true;
+    api.add(w).then(function(){
+      form.reset(); $('count').textContent = '0/500'; $('dlg-write').close();
+      return load(true).then(function(){ if(LIVE) $('tree-status').textContent = 'Your wish is on the tree. Thank you! 🎄'; });
+    }).catch(function(err){ $('form-error').textContent = "Couldn't send: " + err.message; })
+      .then(function(){ $('wish-send').disabled = false; });
+  });
+  document.querySelectorAll('dialog.paper').forEach(function(d){
+    d.querySelector('[data-close]').addEventListener('click', function(){ d.close(); });
+    if(d.id === 'dlg-read') d.addEventListener('click', function(e){ if(e.target === d) d.close(); });
+  });
+  $('pg-prev').addEventListener('click', function(){ page--; draw(); });
+  $('pg-next').addEventListener('click', function(){ page++; draw(); });
+  $('tree-share').addEventListener('click', function(){
+    var url = location.origin + '/tree';
+    var fail = function(){ $('tree-status').textContent = url; };
+    if(!navigator.clipboard) return fail();
+    navigator.clipboard.writeText(url).then(function(){ $('tree-status').textContent = 'Link copied!'; }, fail);
+  });
+
+  /* ---------- snow ---------- */
+  for(var i=0;i<30;i++){
+    var f = document.createElement('i'), size = 2 + (i%4);
+    f.className = 'flake';
+    f.style.cssText = 'left:'+((i*37)%100)+'%;width:'+size+'px;height:'+size+'px;opacity:'+(.3+(i%5)*.12)+';animation-duration:'+(9+(i%7)*2)+'s;animation-delay:-'+(i*1.3)+'s';
+    $('scene').appendChild(f);
+  }
+
+  load();
+  // refresh when someone comes back to the tab
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden && loaded) load(); });
 })();
 </script>
 </body>
