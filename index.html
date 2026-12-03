@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bao-Ngoc Phan</title>
 <script>
-  // Restore the real URL after 404.html bounced a direct visit / reload to the homepage
   (function(){
     try{
       var r = sessionStorage.getItem('spa-redirect');
@@ -1042,24 +1041,23 @@
     });
   }
 
-  // Initial render from the current URL (so reload stays on the same page)
   setFilter('research');
   render(location.pathname);
 })();
 </script>
 <script>
 (function(){
-  /* ====== SETUP: paste your two Supabase values here ====== */
-  var SUPABASE_URL = '';   // e.g. https://abcdxyz.supabase.co
-  var SUPABASE_KEY = '';   // "anon" / "publishable" key (NEVER the secret / service_role key)
-  /* ======================================================== */
+  /* dockithe */
+var SUPABASE_URL = 'https://xxxxxxxx.supabase.co';
+var SUPABASE_KEY = '280808';
+  /* hihi */
   var OPEN_AT  = new Date('2026-12-25T00:00:00+07:00').getTime();
   var CLOSE_AT = new Date('2027-01-02T00:00:00+07:00').getTime();
   var LIVE = !!(SUPABASE_URL && SUPABASE_KEY);
   var PER_PAGE = 12;
   var $ = function(id){ return document.getElementById(id); };
 
-  /* ---------- hand-drawn ornaments (64 x 64) ---------- */
+  /*  ornaments (64 x 64)  */
   var O = 'stroke="#3a0f19" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"';
   function p(d, fill){ return '<path d="'+d+'" fill="'+fill+'" '+O+'/>'; }
   function c(x,y,r,fill){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" '+O+'/>'; }
@@ -1155,7 +1153,7 @@
     return s;
   }
 
-  /* ---------- data ---------- */
+  /*  data  */
   var wishes = [], page = 0, loaded = false, ownerCode = null, current = null;
   function rpc(fn, body){
     var h = { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' };
@@ -1180,7 +1178,7 @@
     unlock: function(){ return Promise.resolve(false); }
   };
 
-  /* ---------- rendering ---------- */
+  /* den đờ */
   var NS = 'http://www.w3.org/2000/svg';
   var svg = $('tree-svg');
   svg.innerHTML = scenery() + '<g id="hung-layer"></g>';
@@ -1235,7 +1233,7 @@
     }).catch(function(){ $('tree-status').textContent = "Couldn't load the wishes. Please refresh the page."; });
   }
 
-  /* ---------- countdown ---------- */
+  /* dem nguoc */
   var wasOpen = Date.now() >= OPEN_AT;
   function tick(){
     var now = Date.now(), left = Math.max(0, OPEN_AT - now), s = Math.floor(left/1000);
@@ -1250,7 +1248,7 @@
   }
   tick(); setInterval(tick, 1000);
 
-  /* ---------- form ---------- */
+  /* itsbeginningtolookalotlikechristmas */
   var form = $('wish-form');
   $('orn-grid').innerHTML = Object.keys(ORN).map(function(k,i){
     return '<label title="'+ORN[k][0]+'"><input type="radio" name="orn" value="'+k+'" aria-label="'+ORN[k][0]+'"'+(i?'':' checked')+'><svg viewBox="0 0 64 64">'+ORN[k][1]+'</svg></label>';
@@ -1293,7 +1291,7 @@
   $('pg-prev').addEventListener('click', function(){ page--; draw(); });
   $('pg-next').addEventListener('click', function(){ page++; draw(); });
 
-  /* ---------- snow over the whole page ---------- */
+  /* toidopostechroinhe */
   var snow = document.createElement('div'); snow.id = 'snow'; document.body.appendChild(snow);
   for(var i=0;i<70;i++){
     var f = document.createElement('i'), size = 2 + (i%4);
@@ -1311,9 +1309,9 @@
 <div id="yt-holder"><div id="yt-player"></div></div>
 <script>
 (function(){
-  /* ====== Your favourite Christmas song: paste a YouTube link OR a path to an mp3 (e.g. '/song.mp3') ====== */
+  /* nghe itsbeginningtolookalotlikexmas khong quang cao oh yeah */
   var MUSIC = 'https://www.youtube.com/watch?v=QJ5DOWPGxwg';
-  /* ========================================================================================================= */
+  /* -.- */
   var btn = document.getElementById('music-btn'), label = document.getElementById('music-label');
   if(!MUSIC) return;
   btn.classList.add('ready');
