@@ -476,30 +476,52 @@
   .countdown span{ font-size:.8rem; color:var(--white-60); }
   .countdown[hidden]{ display:none; }
 
-  .scene{ position:relative; max-width:600px; margin:0 auto; border-radius:28px; overflow:hidden;
-    background: radial-gradient(circle at 50% 38%, #8a3a4a 0%, #4a1724 55%, #2a0c15 100%);
-    border:1px solid rgba(237,228,194,.25); box-shadow:0 24px 60px rgba(0,0,0,.35); }
-  .scene > svg{ display:block; width:100%; height:auto; position:relative; }
-  .flake{ position:absolute; top:-12px; border-radius:50%; background:#fff; pointer-events:none; animation: snow linear infinite; }
-  @keyframes snow{ to{ transform: translate(24px, 900px); } }
-  .light{ animation: twinkle 2.4s ease-in-out infinite; }
-  @keyframes twinkle{ 50%{ opacity:.35; } }
-  .hung{ cursor:pointer; outline:none; }
-  .hung .swing{ transform-box: fill-box; transform-origin: 50% 0; animation: swing 4s ease-in-out infinite; }
-  .hung:hover .swing, .hung:focus-visible .swing{ animation-duration: 1s; filter: drop-shadow(0 0 6px #fff3c4); }
-  .hung:focus-visible rect{ stroke: var(--cream); stroke-width:2; }
-  @keyframes swing{ 0%,100%{ transform: rotate(-4deg); } 50%{ transform: rotate(4deg); } }
-  @media (prefers-reduced-motion: reduce){ .flake{ display:none; } .light, .hung .swing{ animation:none; } }
+  /* whole page turns into the snowy red room on the tree page */
+  body.tree-mode{
+    background-color:#2c070c;
+    background-image: radial-gradient(ellipse 85% 65% at 50% 30%, #8f2631 0%, #5f141d 46%, #2a060b 100%);
+    background-attachment: fixed;
+    overflow-x:hidden;
+  }
+  body.tree-mode::before{
+    content:""; position:fixed; inset:0; pointer-events:none; opacity:.22; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");
+  }
+  #snow{ position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:5; display:none; }
+  body.tree-mode #snow{ display:block; }
+  .flake{ position:absolute; top:0; left:0; border-radius:50%; background:#fff; animation: snow linear infinite; will-change: transform; }
+  @keyframes snow{ from{ transform: translate3d(0,-6vh,0); } to{ transform: translate3d(var(--dx,30px),106vh,0); } }
 
-  .pager{ display:flex; justify-content:center; align-items:center; gap:16px; margin:16px 0 0; font-family:'Itim',cursive; }
-  .pager button{ width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card-soft); color:var(--cream); font-size:1.2rem; cursor:pointer; }
-  .pager button:disabled{ opacity:.3; cursor:default; }
-  .tree-actions{ display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-top:18px; }
+  .tree-meta{ text-align:center; font-family:'Inter',sans-serif; font-size:1.05rem; color:var(--white-60); margin:6px 0 8px; }
+  .stage{ position:relative; max-width:540px; margin:0 auto; }
+  .stage::before{ /* wooden floor, full width of the screen */
+    content:""; position:absolute; left:50%; width:100vw; transform:translateX(-50%); top:90.5%; bottom:-150px;
+    background:
+      linear-gradient(to bottom, rgba(0,0,0,.45), rgba(0,0,0,0) 14%),
+      repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 118px, rgba(0,0,0,.35) 118px 120px),
+      linear-gradient(#6d3b23, #4a2615 55%, #2f160c);
+  }
+  .stage > svg{ display:block; width:100%; height:auto; position:relative; z-index:1; }
+  .stage-arrow{ position:absolute; top:46%; z-index:2; width:46px; height:46px; border-radius:50%; border:1px solid rgba(255,255,255,.18);
+    background:rgba(30,18,18,.72); color:#fff; font-size:1.5rem; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+  .stage-arrow.prev{ left:4px; } .stage-arrow.next{ right:4px; }
+  .stage-arrow:hover:not(:disabled){ background:rgba(60,30,30,.9); }
+  .stage-arrow:disabled{ opacity:.25; cursor:default; }
+  .hung{ cursor:pointer; outline:none; }
+  .hung .swing{ transform-box: fill-box; transform-origin: 50% 0; animation: swing 4.2s ease-in-out infinite; }
+  .hung:hover .swing, .hung:focus-visible .swing{ animation-duration: 1.2s; filter: drop-shadow(0 0 5px #fff3c4); }
+  .hung:focus-visible .tag{ stroke:#fff; stroke-width:1.5; }
+  .star-glow{ animation: twinkle 2.8s ease-in-out infinite; }
+  @keyframes twinkle{ 50%{ opacity:.55; } }
+  @keyframes swing{ 0%,100%{ transform: rotate(-4deg); } 50%{ transform: rotate(4deg); } }
+  @media (prefers-reduced-motion: reduce){ .flake{ display:none; } .star-glow, .hung .swing{ animation:none; } }
+
+  .tree-actions{ position:relative; z-index:2; display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-top:26px; }
   .btn{ font-family:'Itim',cursive; font-size:1.15rem; padding:13px 30px; border-radius:999px; cursor:pointer; border:1.5px solid var(--cream); background:transparent; color:var(--cream); }
-  .btn.primary{ background:var(--cream); color:var(--bg); }
+  .btn.primary{ background:var(--cream); color:var(--bg); box-shadow:0 6px 18px rgba(0,0,0,.35); }
   .btn:hover{ transform: translateY(-2px); }
   .btn:disabled{ opacity:.5; cursor:wait; }
-  .tree-status{ text-align:center; font-family:'Itim',cursive; min-height:1.4em; margin:14px 0 0; color:var(--cream); }
+  .tree-status{ position:relative; z-index:2; text-align:center; font-family:'Itim',cursive; min-height:1.4em; margin:14px 0 0; color:var(--cream); }
 
   dialog.paper{ width:min(480px, calc(100vw - 28px)); max-height: calc(100vh - 28px); overflow:auto; border:none; border-radius:20px; padding:26px 22px 22px;
     background:#f7f0d8; color:#4a1724; font-family:'Itim',cursive; box-shadow:0 30px 80px rgba(0,0,0,.5); }
@@ -521,6 +543,13 @@
   .read-msg{ white-space:pre-wrap; overflow-wrap:anywhere; font-size:1.15rem; line-height:1.6; margin:0 0 14px; }
   .read-msg.sealed{ text-align:center; opacity:.8; }
   .read-from{ text-align:right; margin:0; }
+  .vis{ display:flex; gap:8px; margin-bottom:10px; }
+  .vis label{ flex:1; cursor:pointer; position:relative; }
+  .vis input{ position:absolute; opacity:0; }
+  .vis span{ display:block; text-align:center; padding:10px; border-radius:12px; border:1.5px solid #d8c9a0; background:#fffaf0; font-size:1.05rem; }
+  .vis input:checked + span{ background:#5b1e2b; color:#f7f0d8; border-color:#5b1e2b; }
+  .vis input:focus-visible + span{ outline:2px solid #4a1724; outline-offset:2px; }
+  .unlock{ margin-top:12px; } .unlock[hidden]{ display:none; }
   @media (max-width:420px){ .orn-grid{ grid-template-columns:repeat(4,1fr); } }
 
   /* k biet dat ten j */
@@ -548,7 +577,7 @@
     <nav aria-label="Primary">
       <button data-target="home" aria-current="page">Home</button>
       <button data-target="projects">Projects</button>
-      <button data-target="tree">My Tree</button>
+      <button data-target="my2026tree">My Tree</button>
       <a href="/MyCV.pdf" target="_blank" rel="noopener">CV</a>
     </nav>
   </header>
@@ -620,20 +649,23 @@
 
 
     <!-- delulouie's tree -->
-    <section class="page" id="page-tree" aria-labelledby="tree-heading">
+    <section class="page" id="page-my2026tree" aria-labelledby="tree-heading">
       <div class="tree-head">
         <h2 class="section-title" id="tree-heading">delulouie's tree</h2>
-        <p id="tree-sub">Hang an ornament and leave me a wish.<br>Every wish stays sealed until after Dec 24, then everyone can read them.</p>
+        <p id="tree-sub">Hang an ornament and leave me a wish.</p>
         <div class="countdown" id="countdown">
           <div><b id="cd-d">0</b><span>days</span></div><div><b id="cd-h">0</b><span>hours</span></div>
           <div><b id="cd-m">0</b><span>mins</span></div><div><b id="cd-s">0</b><span>secs</span></div>
         </div>
       </div>
-      <div class="scene" id="scene"><svg id="tree-svg" viewBox="0 0 400 520" role="group" aria-label="Christmas tree with wishes"></svg></div>
-      <div class="pager"><button type="button" id="pg-prev" aria-label="Previous page">&#8249;</button><span id="pg-label"></span><button type="button" id="pg-next" aria-label="Next page">&#8250;</button></div>
+      <p class="tree-meta" id="pg-label"></p>
+      <div class="stage">
+        <svg id="tree-svg" viewBox="0 0 400 540" role="group" aria-label="Christmas tree with wishes"></svg>
+        <button type="button" class="stage-arrow prev" id="pg-prev" aria-label="Previous tree">&#8249;</button>
+        <button type="button" class="stage-arrow next" id="pg-next" aria-label="Next tree">&#8250;</button>
+      </div>
       <div class="tree-actions">
         <button type="button" class="btn primary" id="wish-open">🎄 Hang a wish</button>
-        <button type="button" class="btn" id="tree-share">Copy tree link</button>
       </div>
       <p class="tree-status" id="tree-status" role="status"></p>
 
@@ -644,7 +676,11 @@
           <div class="orn-grid" id="orn-grid"></div>
           <input class="field" name="from" maxlength="30" placeholder="Your name (leave empty to stay anonymous)" aria-label="Your name">
           <textarea class="field" name="msg" maxlength="500" required placeholder="Write your wish..." aria-label="Your wish"></textarea>
-          <div class="hint"><span>Wishes are public once opened.</span><span id="count">0/500</span></div>
+          <div class="vis" role="radiogroup" aria-label="Who can read this wish">
+            <label><input type="radio" name="vis" value="public" checked><span>🌍 Public</span></label>
+            <label><input type="radio" name="vis" value="private"><span>🔒 Private</span></label>
+          </div>
+          <div class="hint"><span id="vis-hint">Everyone can read it once the tree opens.</span><span id="count">0/500</span></div>
           <p class="form-error" id="form-error" role="alert"></p>
           <button class="btn" type="submit" id="wish-send">Hang it on the tree</button>
         </form>
@@ -655,6 +691,11 @@
         <h3 id="read-title"></h3>
         <p class="read-msg" id="read-msg"></p>
         <p class="read-from" id="read-from"></p>
+        <form class="unlock" id="unlock-form" hidden>
+          <input class="field" type="password" inputmode="numeric" name="code" autocomplete="off" placeholder="Passcode" aria-label="Passcode">
+          <p class="form-error" id="unlock-error" role="alert"></p>
+          <button class="btn" type="submit">Unlock</button>
+        </form>
       </dialog>
     </section>
 
@@ -890,6 +931,7 @@
         b.removeAttribute('aria-current');
       }
     });
+    document.body.classList.toggle('tree-mode', target === 'my2026tree');
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
@@ -930,9 +972,9 @@
       }
     }
 
-    if(page !== 'projects' && page !== 'tree') page = 'home';
+    if(page !== 'projects' && page !== 'my2026tree') page = 'home';
     showPage(page);
-    var names = { projects: 'Projects', tree: "delulouie's tree" };
+    var names = { projects: 'Projects', my2026tree: "delulouie's tree" };
     document.title = names[page] ? names[page] + ' | ' + SITE_TITLE : SITE_TITLE;
   }
 
@@ -1000,7 +1042,7 @@
   var $ = function(id){ return document.getElementById(id); };
 
   /* ---------- hand-drawn ornaments (64 x 64) ---------- */
-  var O = 'stroke="#3a0f19" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"';
+  var O = 'stroke="#3a0f19" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"';
   function p(d, fill){ return '<path d="'+d+'" fill="'+fill+'" '+O+'/>'; }
   function c(x,y,r,fill){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" '+O+'/>'; }
   function dot(x,y,r,fill){ return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||1.8)+'" fill="'+(fill||'#3a0f19')+'"/>'; }
@@ -1028,38 +1070,74 @@
     book: ['Book', rect(13,8,40,48,'#7a5aa6',5) + rect(18,48,35,9,'#fdf3d8',2) + rect(13,8,9,48,'#5e4287') + p('M37 18l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z','#f2c14e')]
   };
 
-  /* ---------- the tree ---------- */
-  var SLOTS = [[200,138],[171,196],[231,192],[140,262],[202,252],[263,265],[162,325],[243,328],[100,394],[168,386],[236,398],[303,390]];
-  function tier(top, bottom, half){
-    var n = 6, l = 200-half, step = half*2/n;
-    var d = 'M200 '+top+'C'+(200+half*.25)+' '+(top+(bottom-top)*.45)+' '+(200+half*.65)+' '+(bottom-22)+' '+(200+half)+' '+bottom;
-    for(var i=1;i<=n;i++){ var x = 200+half-step*i; d += 'Q'+(x+step/2)+' '+(bottom+22)+' '+x+' '+bottom; }
-    d += 'C'+(200-half*.65)+' '+(bottom-22)+' '+(200-half*.25)+' '+(top+(bottom-top)*.45)+' 200 '+top+'Z';
-    return '<path d="'+d+'" fill="url(#leaf)" stroke="#123a2b" stroke-width="2"/>';
+  /* ---------- the tree (painted fir, drawn procedurally) ---------- */
+  // 12 ornaments per tree: rows of 1 / 3 / 4 / 4, label sits under each one
+  var SLOTS = [[200,196],[128,272],[200,272],[272,272],[98,350],[166,350],[234,350],[302,350],[84,428],[161,428],[239,428],[316,428]];
+  function rng(seed){ return function(){ seed = (seed*16807) % 2147483647; return (seed-1)/2147483646; }; }
+  function star(cx,cy,R,r){
+    var d = '';
+    for(var i=0;i<10;i++){ var a = -Math.PI/2 + i*Math.PI/5, rad = i%2 ? r : R; d += (i?'L':'M') + (cx+rad*Math.cos(a)).toFixed(1) + ' ' + (cy+rad*Math.sin(a)).toFixed(1); }
+    return d + 'Z';
   }
-  function box(x,y,w,h,a,b){
-    return rect(x,y,w,h,a,4) + rect(x+w/2-4,y,8,h,b,1) + p('M'+(x+w/2)+' '+y+'c-18-20-28 2 0 0c18-20 28 2 0 0z', b);
+  function firTree(){
+    var R = rng(11), top = 80, bot = 456, cx = 200;
+    var pal = ['#0b2c19','#14452a','#216332','#34823d','#58a64e','#86c86a'];
+    var out = '';
+    for(var row = 0; row < 14; row++){
+      var y0 = top + 8 + row*27.5, k = (y0-top)/(bot-top);
+      var hw = 12 + 172*Math.pow(k, .85);
+      var boughs = [];
+      [-1,1].forEach(function(s){
+        boughs.push({ s:s, len:hw*(.97+R()*.06), y:y0, drop:26+k*16 });
+        boughs.push({ s:s, len:hw*(.6+R()*.12), y:y0-9, drop:18+k*10 });
+      });
+      var under = '', need = [[],[],[],[],[],[]];
+      boughs.forEach(function(b){
+        var x0 = cx, y = b.y, x1 = cx + b.s*b.len, y1 = y + b.drop, qx = cx + b.s*b.len*.55, qy = y - 7;
+        var N = 24, poly = '';
+        for(var i=0;i<=N;i++){
+          var t = i/N, u = 1-t;
+          var px = u*u*x0 + 2*u*t*qx + t*t*x1, py = u*u*y + 2*u*t*qy + t*t*y1;
+          var tx = 2*u*(qx-x0) + 2*t*(x1-qx), ty = 2*u*(qy-y) + 2*t*(y1-qy), ta = Math.atan2(ty,tx);
+          poly += (i?'L':'M') + px.toFixed(1) + ' ' + py.toFixed(1);
+          var cnt = i < 3 ? 2 : 4;
+          for(var j=0;j<cnt;j++){
+            var sg = R() < .5 ? -1 : 1, ang = ta + sg*(.55 + R()*.95);
+            var dx = Math.cos(ang), dy = Math.sin(ang) + .55, m = Math.sqrt(dx*dx+dy*dy);
+            var L = (8 + R()*9) * (1 - t*.3); dx = dx/m*L; dy = dy/m*L;
+            var ci = Math.round(1.6 + (dy < 2 ? 1.8 : 0) + t*1.1 + R()*1.6 - (dy > 8 ? 1.2 : 0));
+            ci = Math.max(0, Math.min(5, ci));
+            need[ci].push('M' + (px + (R()-.5)*3).toFixed(1) + ' ' + (py + (R()-.5)*3).toFixed(1) + 'l' + dx.toFixed(1) + ' ' + dy.toFixed(1));
+          }
+        }
+        under += poly;
+      });
+      out += '<path d="' + under + '" fill="none" stroke="#0d301c" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>';
+      need.forEach(function(arr, ci){ out += '<path d="' + arr.join('') + '" fill="none" stroke="' + pal[ci] + '" stroke-width="1.7" stroke-linecap="round"/>'; });
+    }
+    return out;
   }
   function scenery(){
-    var s = '<defs><linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8a62"/><stop offset="1" stop-color="#1d523c"/></linearGradient>'
-      + '<radialGradient id="glow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs>';
-    s += '<path d="M0 462Q100 432 200 456T400 450V520H0Z" fill="#e9e4ee"/><path d="M0 490Q120 466 240 488T400 482V520H0Z" fill="#fbf8f3"/>';
-    s += '<ellipse cx="200" cy="470" rx="130" ry="13" fill="#3a0f19" opacity=".18"/>';
-    s += rect(180,425,40,45,'#7a4a2b');
-    s += tier(235,432,160) + tier(160,355,128) + tier(100,282,98) + tier(55,205,68);
-    [['M143 188Q200 220 262 183','#ede4c2'],['M115 262Q205 312 290 258','#ede4c2'],['M84 338Q200 400 322 332','#ede4c2']].forEach(function(g){ s += line(g[0],g[1],1.5).replace('/>',' opacity=".55"/>'); });
-    var cols = ['#ffe27a','#ff8f8f','#9fd8ff','#fff'];
-    [[150,193],[180,203],[215,203],[248,192],[125,269],[155,281],[188,287],[222,286],[252,277],[280,265],[95,345],[128,361],[163,368],[200,369],[238,365],[274,355],[308,340],[190,100],[215,160],[120,415],[205,425],[280,418]].forEach(function(q,i){
-      s += '<g class="light" style="animation-delay:-'+(i%7)*.35+'s"><circle cx="'+q[0]+'" cy="'+q[1]+'" r="9" fill="url(#glow)"/><circle cx="'+q[0]+'" cy="'+q[1]+'" r="3" fill="'+cols[i%4]+'"/></g>';
-    });
-    s += '<circle cx="200" cy="55" r="46" fill="url(#glow)" class="light"/>';
-    s += p('M200 26l9 19 21 3-15 15 4 21-19-10-19 10 4-21-15-15 21-3z','#f7d160');
-    s += box(48,440,58,44,'#d9374a','#ffe3a3') + box(98,462,40,30,'#4f93c9','#fdfbf5') + box(284,446,62,42,'#ede4c2','#b8263c') + box(262,468,36,27,'#e58fb0','#fdfbf5');
+    var s = '<defs><linearGradient id="starg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe98a"/><stop offset="1" stop-color="#f0a936"/></linearGradient>'
+      + '<radialGradient id="glow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>'
+      + '<linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4b2a16"/><stop offset=".5" stop-color="#7a4a2a"/><stop offset="1" stop-color="#4b2a16"/></linearGradient></defs>';
+    s += '<ellipse cx="200" cy="492" rx="150" ry="11" fill="#000" opacity=".3"/>';
+    s += '<rect x="184" y="440" width="32" height="54" fill="url(#trunk)"/>';
+    s += firTree();
+    // star with a face
+    s += '<circle class="star-glow" cx="200" cy="58" r="52" fill="url(#glow)"/>';
+    s += '<path d="' + star(200,58,30,14) + '" fill="url(#starg)" stroke="#f3b23c" stroke-width="7" stroke-linejoin="round"/>';
+    s += '<circle cx="192" cy="57" r="2.3" fill="#5a3a10"/><circle cx="208" cy="57" r="2.3" fill="#5a3a10"/>'
+       + '<path d="M194 64q6 5 12 0" fill="none" stroke="#5a3a10" stroke-width="2" stroke-linecap="round"/>'
+       + '<circle cx="187" cy="63" r="3.2" fill="#ff8f9a" opacity=".7"/><circle cx="213" cy="63" r="3.2" fill="#ff8f9a" opacity=".7"/>';
+    // gift at the foot
+    s += '<g stroke="#5a1a1a" stroke-width="1.2" stroke-linejoin="round"><rect x="181" y="474" width="38" height="32" rx="3" fill="#d63a3a"/><rect x="196" y="474" width="8" height="32" fill="#f2c14e"/>'
+       + '<path d="M200 474c-16-16-26 2 0 0c16-16 26 2 0 0z" fill="#f2c14e"/><circle cx="200" cy="474" r="3.5" fill="#e0a92e"/></g>';
     return s;
   }
 
   /* ---------- data ---------- */
-  var wishes = [], page = 0, loaded = false;
+  var wishes = [], page = 0, loaded = false, ownerCode = null, current = null;
   function rpc(fn, body){
     var h = { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' };
     if(SUPABASE_KEY.indexOf('eyJ') === 0) h.Authorization = 'Bearer ' + SUPABASE_KEY;
@@ -1072,12 +1150,15 @@
   }
   function localRead(){ try{ return JSON.parse(localStorage.getItem('tree-preview') || '[]'); }catch(e){ return []; } }
   var memory = localRead();
+  // The passcode is NEVER in this file: it is checked on the server (see supabase.sql).
   var api = LIVE ? {
-    list: function(){ return rpc('list_wishes'); },
-    add: function(w){ return rpc('add_wish', { p_name:w.name, p_message:w.message, p_ornament:w.ornament }); }
+    list:   function(){ return rpc('list_wishes', { p_passcode: ownerCode }); },
+    add:    function(w){ return rpc('add_wish', { p_name:w.name, p_message:w.message, p_ornament:w.ornament, p_public:w.isPublic }); },
+    unlock: function(code){ return rpc('check_passcode', { p_passcode: code }); }
   } : {
-    list: function(){ return Promise.resolve(memory.map(function(w){ return { name:w.name, ornament:w.ornament, message: Date.now() >= OPEN_AT ? w.message : null }; })); },
-    add: function(w){ memory.push(w); try{ localStorage.setItem('tree-preview', JSON.stringify(memory)); }catch(e){} return Promise.resolve(); }
+    list: function(){ return Promise.resolve(memory.map(function(w,i){ var pub = w.isPublic !== false; return { id:i+1, name:w.name, ornament:w.ornament, is_public:pub, message: (pub && Date.now() >= OPEN_AT) ? w.message : null }; })); },
+    add: function(w){ memory.push(w); try{ localStorage.setItem('tree-preview', JSON.stringify(memory)); }catch(e){} return Promise.resolve(); },
+    unlock: function(){ return Promise.resolve(false); }
   };
 
   /* ---------- rendering ---------- */
@@ -1091,36 +1172,47 @@
     page = Math.min(Math.max(page,0), pages-1);
     var layer = $('hung-layer'); layer.textContent = '';
     wishes.slice(page*PER_PAGE, (page+1)*PER_PAGE).forEach(function(w, i){
-      var x = SLOTS[i][0], y = SLOTS[i][1];
-      var g = el('g', { 'class':'hung', tabindex:'0', role:'button', 'aria-label':'Wish from ' + w.name, transform:'translate('+(x-24)+' '+(y-26)+')' }, layer);
+      var x = SLOTS[i][0], y = SLOTS[i][1], priv = w.is_public === false;
+      var g = el('g', { 'class':'hung', tabindex:'0', role:'button', 'aria-label':(priv ? 'Private wish from ' : 'Wish from ') + w.name, transform:'translate('+(x-19)+' '+(y-22)+')' }, layer);
       var sw = el('g', { 'class':'swing' }, g); sw.style.animationDelay = '-' + (i%5)*.7 + 's';
-      var o = el('g', { transform:'scale(.75)' }, sw); o.innerHTML = '<path d="M32 10V1" stroke="#ede4c2" stroke-width="1.5"/>' + art(w.ornament);
+      var o = el('g', { transform:'scale(.6)' }, sw); o.innerHTML = '<path d="M32 10V1" stroke="#ede4c2" stroke-width="1.5"/>' + art(w.ornament);
+      if(priv){ var b = el('g', { transform:'translate(36 8)' }, sw); b.innerHTML = '<circle r="6.5" fill="#f2c14e" stroke="#3a0f19" stroke-width="1"/><text text-anchor="middle" y="3.2" font-size="8">🔒</text>'; }
       var chars = Array.from(w.name), label = chars.length > 9 ? chars.slice(0,8).join('') + '…' : w.name;
-      var tag = el('rect', { y:47, height:14, rx:7, fill:'#f7f0d8' }, g);
-      var t = el('text', { x:24, y:57.5, 'text-anchor':'middle', 'font-size':10, 'font-family':'Itim, cursive', fill:'#4a1724' }, g); t.textContent = label;
-      var width = Math.min(62, Math.max(26, label.length*5.4 + 10)); tag.setAttribute('x', 24-width/2); tag.setAttribute('width', width);
+      var width = Math.min(68, Math.max(30, label.length*5.8 + 13));
+      el('rect', { 'class':'tag', x:19-width/2, y:41, width:width, height:15, rx:5, fill:'#15382b', 'fill-opacity':'.92' }, g);
+      var t = el('text', { x:19, y:51.6, 'text-anchor':'middle', 'font-size':9.2, 'font-weight':700, 'font-family':'Inter, sans-serif', fill:'#fff' }, g); t.textContent = label;
       g.addEventListener('click', function(){ read(w); });
       g.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); read(w); } });
     });
-    $('pg-label').textContent = wishes.length + (wishes.length === 1 ? ' wish' : ' wishes') + ' · tree ' + (page+1) + '/' + pages;
+    $('pg-label').textContent = wishes.length + (wishes.length === 1 ? ' wish' : ' wishes') + ' · Page ' + (page+1) + '/' + pages;
     $('pg-prev').disabled = page === 0;
     $('pg-next').disabled = page >= pages-1;
   }
   function read(w){
-    var open = Date.now() >= OPEN_AT && w.message;
+    current = w;
+    var priv = w.is_public === false, open = !!w.message;
     $('read-art').innerHTML = art(w.ornament);
-    $('read-title').textContent = open ? 'A wish for Louie' : 'Shhh... still sealed 🔒';
-    $('read-msg').textContent = open ? w.message : 'This wish can be opened after Dec 24.';
     $('read-msg').classList.toggle('sealed', !open);
+    if(open){
+      $('read-title').textContent = priv ? 'A private wish for Louie 🔒' : 'A wish for Louie';
+      $('read-msg').textContent = w.message;
+    } else if(priv){
+      $('read-title').textContent = 'A private wish 🔒';
+      $('read-msg').textContent = 'Only Louie can open this one.';
+    } else {
+      $('read-title').textContent = 'Shhh... still sealed 🔒';
+      $('read-msg').textContent = 'This wish can be opened after Dec 24.';
+    }
+    $('unlock-form').hidden = open || !priv;
+    $('unlock-error').textContent = ''; $('unlock-form').reset();
     $('read-from').textContent = 'From ' + w.name;
-    $('dlg-read').showModal();
+    if(!$('dlg-read').open) $('dlg-read').showModal();
   }
   function load(jumpToLast){
     return api.list().then(function(list){
       wishes = list || []; loaded = true;
       if(jumpToLast) page = Math.floor((wishes.length-1) / PER_PAGE);
       draw();
-      if(!LIVE) $('tree-status').textContent = 'Preview mode: wishes are only saved on this device.';
     }).catch(function(){ $('tree-status').textContent = "Couldn't load the wishes. Please refresh the page."; });
   }
 
@@ -1145,17 +1237,35 @@
     return '<label title="'+ORN[k][0]+'"><input type="radio" name="orn" value="'+k+'" aria-label="'+ORN[k][0]+'"'+(i?'':' checked')+'><svg viewBox="0 0 64 64">'+ORN[k][1]+'</svg></label>';
   }).join('');
   form.msg.addEventListener('input', function(){ $('count').textContent = form.msg.value.length + '/500'; });
+  form.querySelectorAll('input[name="vis"]').forEach(function(r){
+    r.addEventListener('change', function(){
+      $('vis-hint').textContent = form.elements.vis.value === 'private' ? 'Only Louie can read it, with a passcode.' : 'Everyone can read it once the tree opens.';
+    });
+  });
   $('wish-open').addEventListener('click', function(){ $('form-error').textContent = ''; $('dlg-write').showModal(); });
   form.addEventListener('submit', function(e){
     e.preventDefault();
-    var w = { name: form.elements.from.value.trim() || 'Anonymous', message: form.msg.value.trim(), ornament: form.elements.orn.value };
+    var w = { name: form.elements.from.value.trim() || 'Anonymous', message: form.msg.value.trim(), ornament: form.elements.orn.value, isPublic: form.elements.vis.value !== 'private' };
     if(!w.message){ $('form-error').textContent = 'Please write a wish first.'; return; }
     $('wish-send').disabled = true;
     api.add(w).then(function(){
-      form.reset(); $('count').textContent = '0/500'; $('dlg-write').close();
-      return load(true).then(function(){ if(LIVE) $('tree-status').textContent = 'Your wish is on the tree. Thank you! 🎄'; });
+      form.reset(); $('count').textContent = '0/500'; $('vis-hint').textContent = 'Everyone can read it once the tree opens.'; $('dlg-write').close();
+      return load(true).then(function(){ $('tree-status').textContent = 'Your wish is on the tree. Thank you! 🎄'; });
     }).catch(function(err){ $('form-error').textContent = "Couldn't send: " + err.message; })
       .then(function(){ $('wish-send').disabled = false; });
+  });
+  $('unlock-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var code = this.elements.code.value.trim(), id = current && current.id;
+    if(!code) return;
+    api.unlock(code).then(function(ok){
+      if(!ok){ $('unlock-error').textContent = 'Wrong passcode.'; return; }
+      ownerCode = code;
+      return load().then(function(){
+        var again = wishes.filter(function(x){ return x.id === id; })[0];
+        if(again) read(again);
+      });
+    }).catch(function(err){ $('unlock-error').textContent = err.message; });
   });
   document.querySelectorAll('dialog.paper').forEach(function(d){
     d.querySelector('[data-close]').addEventListener('click', function(){ d.close(); });
@@ -1163,19 +1273,14 @@
   });
   $('pg-prev').addEventListener('click', function(){ page--; draw(); });
   $('pg-next').addEventListener('click', function(){ page++; draw(); });
-  $('tree-share').addEventListener('click', function(){
-    var url = location.origin + '/tree';
-    var fail = function(){ $('tree-status').textContent = url; };
-    if(!navigator.clipboard) return fail();
-    navigator.clipboard.writeText(url).then(function(){ $('tree-status').textContent = 'Link copied!'; }, fail);
-  });
 
-  /* ---------- snow ---------- */
-  for(var i=0;i<30;i++){
+  /* ---------- snow over the whole page ---------- */
+  var snow = document.createElement('div'); snow.id = 'snow'; document.body.appendChild(snow);
+  for(var i=0;i<70;i++){
     var f = document.createElement('i'), size = 2 + (i%4);
     f.className = 'flake';
-    f.style.cssText = 'left:'+((i*37)%100)+'%;width:'+size+'px;height:'+size+'px;opacity:'+(.3+(i%5)*.12)+';animation-duration:'+(9+(i%7)*2)+'s;animation-delay:-'+(i*1.3)+'s';
-    $('scene').appendChild(f);
+    f.style.cssText = 'left:'+((i*37+(i%7)*9)%100)+'%;width:'+size+'px;height:'+size+'px;opacity:'+(.35+(i%5)*.12)+';--dx:'+(((i%5)-2)*18)+'px;animation-duration:'+(9+(i%7)*2)+'s;animation-delay:-'+(i*1.3)+'s'+(i%3 ? '' : ';filter:blur(.7px)');
+    snow.appendChild(f);
   }
 
   load();
