@@ -494,22 +494,14 @@
   .tree-meta{ text-align:center; font-family:'Inter',sans-serif; font-size:1.05rem; color:var(--white-60); margin:6px 0 8px; }
   .stage{ position:relative; max-width:540px; margin:0 auto; }
   .stage::before{ /* thick snow ground, fades out at the bottom */
-    content:""; position:absolute; left:50%; width:100vw; transform:translateX(-50%); top:calc(93% - 76px); bottom:-300px;
+    content:""; position:absolute; left:50%; width:100vw; transform:translateX(-50%); top:calc(93% - 76px); bottom:-300px; pointer-events:none;
     background:
-      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 140' preserveAspectRatio='none'><path d='M0 60Q150 14 300 46T600 40T900 52T1200 60V140H0Z' fill='%23b9cde6'/><path d='M0 70Q130 28 280 58T560 50T860 64T1200 70V140H0Z' fill='%23e3edf9'/><path d='M0 84Q170 46 330 74T640 68T930 80T1200 84V140H0Z' fill='%23f8fbff'/></svg>") 0 0 / 1200px 140px repeat-x,
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 140' preserveAspectRatio='none'><path d='M0 60Q150 14 300 46T600 40T900 52T1200 60V140H0Z' fill='%23aebfdc'/><path d='M0 70Q130 28 280 58T560 50T860 64T1200 70V140H0Z' fill='%23dbe7f6'/><path d='M0 84Q170 46 330 74T640 68T930 80T1200 84V140H0Z' fill='%23f8fbff'/></svg>") 0 0 / 1200px 140px repeat-x,
       linear-gradient(#f8fbff, #e6eef9 40%, #c3d4ea 75%, #9fb6d4) 0 139px / 100% calc(100% - 139px) no-repeat;
     -webkit-mask-image: linear-gradient(#000 0, #000 55%, transparent 100%);
     mask-image: linear-gradient(#000 0, #000 55%, transparent 100%);
   }
-  .stage::after{ /* front snow layer, drawn over the trunk so the tree is planted in the snow */
-    content:""; position:absolute; left:50%; width:100vw; transform:translateX(-50%); top:calc(93% - 76px); bottom:-300px; z-index:2; pointer-events:none;
-    background:
-      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 140' preserveAspectRatio='none'><path d='M0 84Q170 46 330 74T640 68T930 80T1200 84V140H0Z' fill='%23f8fbff'/></svg>") 0 0 / 1200px 140px repeat-x,
-      linear-gradient(#f8fbff, #e6eef9 40%, #c3d4ea 75%, #9fb6d4) 0 139px / 100% calc(100% - 139px) no-repeat;
-    -webkit-mask-image: linear-gradient(#000 0, #000 55%, transparent 100%);
-    mask-image: linear-gradient(#000 0, #000 55%, transparent 100%);
-  }
-  .stage > svg{ display:block; width:100%; height:auto; position:relative; z-index:1; }
+  .stage > svg{ display:block; width:100%; height:auto; position:relative; z-index:1; overflow:visible; }
   .stage-arrow{ position:absolute; top:46%; z-index:2; width:46px; height:46px; border-radius:50%; border:1px solid rgba(255,255,255,.18);
     background:rgba(30,18,18,.72); color:#fff; font-size:1.5rem; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; }
   .stage-arrow.prev{ left:4px; } .stage-arrow.next{ right:4px; }
@@ -1096,54 +1088,49 @@ var SUPABASE_KEY = 'sb_publishable_ml1EyQDEXoBaMmKZWFFSYw_Ozl1ZOdx';
     return d + 'Z';
   }
   function firTree(){
-    var R = rng(7), cx = 200, top = 86, bottom = 462, n = 9, m = 6;
-    var pal = ['#0c2e1b','#14452a','#1f6234','#2f8040','#4fa04c','#7ec35f'];
-    var out = '';
+    var R = rng(7), cx = 200, top = 86, bottom = 462, n = 8, out = '';
     function f(v){ return Math.round(v*10)/10; }
-    function leaf(arr, x, y, side, th, L, wd){
-      var dx = side*Math.sin(th), dy = Math.cos(th);
-      var tx = x + dx*L, ty = y + dy*L + L*.18;
-      var mx = x + dx*L*.5, my = y + dy*L*.5;
-      var nx = -dy*wd, ny = dx*wd;
-      arr.push('M'+f(x)+' '+f(y)+'Q'+f(mx+nx)+' '+f(my+ny)+' '+f(tx)+' '+f(ty)+'Q'+f(mx-nx)+' '+f(my-ny)+' '+f(x)+' '+f(y)+'Z');
-    }
-    // lowest tier first, so every upper tier droops over the one below it
+    // lowest tier first, so every upper tier droops softly over the one below it
     for(var i = n-1; i >= 0; i--){
-      var yb = 138 + (bottom-8-138)*i/(n-1);
-      var ya = i === 0 ? top : yb - (62 + i*3);
+      var yb = 150 + (454-150)*i/(n-1);
+      var ya = i === 0 ? top : yb - (66 + i*3);
       var w = 22 + 138*Math.pow((yb-top)/(bottom-top), .85);
-      var sil = 'M'+cx+' '+ya+'L'+f(cx+w)+' '+f(yb+4);
-      for(var k = 0; k < m; k++){
-        sil += 'Q'+f(cx + w - 2*w*(k+.5)/m)+' '+f(yb+26)+' '+f(cx + w - 2*w*(k+1)/m)+' '+f(yb+4);
+      var m = 3 + Math.round(i*3/(n-1)) + (i > 3 ? 1 : 0);
+      var mid = ya + (yb-ya)*.5, k;
+      var d = 'M'+cx+' '+f(ya)+'Q'+f(cx+w*.62)+' '+f(mid)+' '+f(cx+w)+' '+f(yb);
+      var lip = '', br = '';
+      for(k = 0; k < m; k++){
+        var xa = cx + w - 2*w*k/m, xb = cx + w - 2*w*(k+1)/m, xm = (xa+xb)/2, dep = 21 + R()*5;
+        d += 'Q'+f(xm)+' '+f(yb+dep)+' '+f(xb)+' '+f(yb);
+        lip += 'M'+f(xa-(xa-xb)*.14)+' '+f(yb+4)+'Q'+f(xm)+' '+f(yb+dep-5)+' '+f(xb+(xa-xb)*.14)+' '+f(yb+4);
       }
-      out += '<path d="'+sil+'Z" fill="#0c2e1b" stroke="#0c2e1b" stroke-width="6" stroke-linejoin="round"/>';
-      var need = [[],[],[],[],[],[]];
-      var cnt = Math.round(40 + w*1.7);
-      for(var j = 0; j < cnt; j++){
-        var t = Math.sqrt(R()), y = ya + t*(yb-ya), hw = w*(y-ya)/(yb-ya);
-        var dxp = (R()*2-1)*hw*.97, side = dxp < 0 ? -1 : 1, e = hw ? Math.abs(dxp)/hw : 0;
-        var ci = Math.round(1.2 + (1-t)*1.8 + (1-e)*.8 + R()*1.8 - .4);
-        ci = Math.max(0, Math.min(5, ci));
-        leaf(need[ci], cx+dxp, y, side, .25 + e*.9 + R()*.35, 12 + R()*11 + e*4, 2.6 + R()*1.6);
+      d += 'Q'+f(cx-w*.62)+' '+f(mid)+' '+cx+' '+f(ya)+'Z';
+      for(k = 0; k <= m; k++){
+        var bx = cx + w - 2*w*k/m;
+        br += 'M'+f(cx+(bx-cx)*.1)+' '+f(ya+(yb-ya)*.16)+'Q'+f(cx+(bx-cx)*.55)+' '+f(ya+(yb-ya)*.55)+' '+f(bx)+' '+f(yb);
       }
-      // drooping fringe along the lower edge (with a dark shadow underneath)
-      var E = Math.round(14 + w/6);
-      for(var q = 0; q <= E; q++){
-        var u = q/E, ex = cx + (-1 + 2*u)*w, ey = yb + 4 + 10*Math.abs(Math.sin(u*m*Math.PI)), sd = ex < cx ? -1 : 1;
-        var ee = Math.abs(ex-cx)/w, th = .15 + ee*.5 + R()*.3, LL = 14 + R()*8;
-        leaf(need[0], ex, ey+4, sd, th, LL, 3.4);
-        leaf(need[2 + Math.floor(R()*3)], ex, ey, sd, th, LL, 3);
-      }
-      need.forEach(function(arr, ci){ out += '<path d="' + arr.join('') + '" fill="' + pal[ci] + '"/>'; });
+      // soft shadow this tier throws on the one below
+      out += '<path d="'+d+'Z" transform="translate(0 7)" fill="#06180d" opacity=".4"/>';
+      out += '<path d="'+d+'" fill="url(#bough)" stroke="#0a2a18" stroke-width="3" stroke-linejoin="round"/>';
+      out += '<path d="'+br+'" stroke="#0a2a18" stroke-opacity=".28" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+      out += '<path d="'+lip+'" stroke="#7fcb6c" stroke-opacity=".5" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
     }
     return out;
   }
   function scenery(){
     var s = '<defs><linearGradient id="starg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe98a"/><stop offset="1" stop-color="#f0a936"/></linearGradient>'
       + '<radialGradient id="glow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>'
-      + '<linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4b2a16"/><stop offset=".5" stop-color="#7a4a2a"/><stop offset="1" stop-color="#4b2a16"/></linearGradient></defs>';
-    s += '<rect x="184" y="440" width="32" height="64" fill="url(#trunk)"/>';
+      + '<linearGradient id="bough" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f9348"/><stop offset=".55" stop-color="#26703c"/><stop offset="1" stop-color="#14452a"/></linearGradient>'
+      + '<linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4b2a16"/><stop offset=".5" stop-color="#7a4a2a"/><stop offset="1" stop-color="#4b2a16"/></linearGradient>'
+      + '<linearGradient id="mound" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f8fbff"/><stop offset="1" stop-color="#f8fbff" stop-opacity="0"/></linearGradient></defs>';
+    s += '<ellipse cx="200" cy="498" rx="140" ry="12" fill="#7f94b6" opacity=".18"/><ellipse cx="200" cy="497" rx="92" ry="7" fill="#6a80a6" opacity=".2"/>';
+    s += '<path d="M185 440 L215 440 L216.5 478 Q219 492 232 506 L168 506 Q181 492 183.5 478 Z" fill="url(#trunk)"/>';
+    s += '<path d="M192 446 L191 486 M200 444 L200.5 492 M208 446 L209 484" stroke="#2f1a0d" stroke-width="1.6" stroke-linecap="round" opacity=".32" fill="none"/>';
     s += firTree();
+    s += '<path d="M30 545 C80 524 130 506 170 500 C192 497 212 497 232 500 C272 506 322 524 372 545 Z" fill="url(#mound)"/>';
+    s += '<path d="M130 516 C150 506 172 501 196 499 C178 505 160 511 148 521 Z" fill="#ffffff" opacity=".8"/>';
+    s += '<ellipse cx="180" cy="502" rx="14" ry="5" fill="#ffffff"/><ellipse cx="226" cy="503" rx="16" ry="5.5" fill="#ffffff"/><ellipse cx="203" cy="499" rx="11" ry="3.8" fill="#ffffff"/>';
+    s += '<path d="M160 519 Q200 530 246 519" stroke="#d3e0f1" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/>';
     // star with a face
     s += '<circle class="star-glow" cx="200" cy="58" r="52" fill="url(#glow)"/>';
     s += '<path d="' + star(200,58,30,14) + '" fill="url(#starg)" stroke="#f3b23c" stroke-width="7" stroke-linejoin="round"/>';
