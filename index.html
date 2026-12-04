@@ -1267,7 +1267,10 @@ var SUPABASE_KEY = 'sb_publishable_ml1EyQDEXoBaMmKZWFFSYw_Ozl1ZOdx';
       ownerCode = code;
       return load().then(function(){
         var again = wishes.filter(function(x){ return x.id === id; })[0];
-        if(again) read(again);
+        if(again){
+          read(again);
+          if(!again.message) $('unlock-error').textContent = 'Passcode correct \u2713 This wish opens at 00:00, 25 Dec 2026.';
+        }
       });
     }).catch(function(err){ $('unlock-error').textContent = err.message; });
   });
